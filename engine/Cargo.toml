@@ -1,0 +1,24 @@
+# Vendored from https://github.com/HRSadeghi/demucs-onnx (rust/, commit 757ab9f, MIT).
+# Changes: WebGPU device added, command line tool removed.
+[package]
+name = "demucs-onnx"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["download-binaries", "copy-dylibs", "tls-rustls", "std", "webgpu"] }
+hound = "3.5"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[features]
+default = ["webgpu"]
+webgpu = []
+cuda = ["ort/cuda"]
+tensorrt = ["ort/tensorrt"]
+directml = ["ort/directml"]
+coreml = ["ort/coreml"]
+rocm = ["ort/rocm"]
